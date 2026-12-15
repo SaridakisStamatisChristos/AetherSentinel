@@ -69,6 +69,30 @@ jobs:
             evidence-sha256.json
             evidence-audit.json
 
+  cross-world:
+    needs: qualification
+    strategy:
+      matrix:
+        python: ["3.13", "3.14"]
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m sentinel.universal.experiment --seeds 4 > cross-world.json
+        shell: bash
+      - run: python -m sentinel.universal.experiment --seeds 4 --seed-offset 50000 > cross-world-replication.json
+        shell: bash
+      - run: python -c "import json; from pathlib import Path; assert all(json.loads(Path(p).read_text())['all_resumes_exact'] for p in ('cross-world.json','cross-world-replication.json'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-world-${{ matrix.os }}-${{ matrix.python }}
+          path: |
+            cross-world.json
+            cross-world-replication.json
+
   publish-v1:
     needs: qualification
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release AetherSentinel v1.0.0')

@@ -50,3 +50,7 @@ Phase X adds an executable evidence audit and reconciles the measured results. S
 ## License
 
 [MIT](LICENSE).
+
+## Experimental successor: cross-world cognition
+
+The research branch introduces a common environment contract, persistent transfer memory and a single adaptive decision architecture. Run `python -m sentinel.universal.experiment --seeds 4`. See [directive and limitations](docs/CROSS_WORLD_DIRECTIVE.md) and [continuation](docs/CROSS_WORLD_CONTINUATION.md). v1.0 is the frozen reference; this extension is not a qualified release.
