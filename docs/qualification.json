@@ -154,7 +154,7 @@
     ]
   },
   "phase10": {
-    "status": "pending",
+    "status": "qualified_baseline",
     "tests": "tests/test_evidence.py",
     "scope": "release candidate evidence audit",
     "prior_evidence": {
@@ -168,6 +168,22 @@
         16859070044
       ],
       "verified_files_per_archive": 13
-    }
+    },
+    "commit": "49a1432677f44bea26ae468e19c23b787fc6c685",
+    "runs": [
+      49498446528,
+      49498452954
+    ],
+    "tests_passed": 106
+  },
+  "release": {
+    "version": "1.0.0",
+    "license": "MIT",
+    "qualification": "promotion_pending",
+    "qualified_candidate": "49a1432677f44bea26ae468e19c23b787fc6c685",
+    "qualified_candidate_runs": [
+      49498446528,
+      49498452954
+    ]
   }
 }

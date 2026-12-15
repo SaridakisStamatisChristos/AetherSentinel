@@ -1,4 +1,4 @@
-# AetherSentinel — v1.0.0rc1
+# AetherSentinel — v1.0.0
 
 Artificial Cognitive Emergence Laboratory — a CPU-only, standard-library research implementation inspired by the archived Sentinel AI prototype.
 
@@ -46,3 +46,7 @@ Phase VIII adds persistent populations, information-seeking probes, inherited co
 Phase IX adds resource-constrained demographic evolution, local curiosity and reproducible ecology checkpoints. See [protocol and limitations](docs/PHASE9.md).
 
 Phase X adds an executable evidence audit and reconciles the measured results. See [measured results](docs/RESULTS.md) and [release scope](docs/RELEASE_SCOPE.md). After extracting a complete CI evidence archive, run `python -m sentinel.evidence <directory>` to check its integrity and ecological trace accounting.
+
+## License
+
+[MIT](LICENSE).

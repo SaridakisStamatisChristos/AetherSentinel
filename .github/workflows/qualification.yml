@@ -68,3 +68,36 @@ jobs:
             phase9-replication.json
             evidence-sha256.json
             evidence-audit.json
+
+  publish-v1:
+    needs: qualification
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release AetherSentinel v1.0.0')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/download-artifact@v4
+        with:
+          name: experiment-ubuntu-latest-3.14
+          path: release-evidence
+      - name: Validate release version and evidence
+        run: |
+          python -c "from sentinel import __version__; import sys; sys.exit(0 if __version__ == '1.0.0' else 1)"
+          python -m sentinel.evidence release-evidence
+          python -c "from pathlib import Path; from zipfile import ZipFile, ZIP_DEFLATED; root=Path('release-evidence'); z=ZipFile('aethersentinel-v1.0.0-evidence.zip','w',ZIP_DEFLATED); [z.write(p,p.name) for p in sorted(root.glob('*.json'))]; z.close()"
+      - name: Publish qualified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it."
+            exit 1
+          fi
+          gh release create v1.0.0 aethersentinel-v1.0.0-evidence.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "AetherSentinel v1.0.0" --notes-file docs/RELEASE_NOTES.md
