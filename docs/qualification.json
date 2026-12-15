@@ -73,5 +73,17 @@
     "generalization across diverse environments",
     "independent external replication",
     "persistent social populations"
-  ]
+  ],
+  "phase7": {
+    "status": "pending",
+    "tests": "tests/test_phase7.py",
+    "scope": "shared two-stage cognitive lifecycle",
+    "remaining": [
+      "unified checkpoint and change adaptation",
+      "persistent social populations",
+      "integrated Bayesian curiosity",
+      "broader environmental generalization",
+      "independent external replication"
+    ]
+  }
 }

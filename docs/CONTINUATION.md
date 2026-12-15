@@ -8,6 +8,7 @@ Qualified II: 2344d64709221e05f10162131efda9d6b641b546 (49486241250).
 Qualified III: e500fd9e714b76a7af0a3eb2b940f57ed18f6212 (49490083130).
 Qualified IV: 372615507d860fc8b15fcf7aa788479073d86209 (49491189942).
 Qualified V: 1e5d44ffaa5f217269dc7d5ad56b5f744d35422e (49491525773).
-Phase VI: adaptive transition windows, unannounced dynamics reversal, versioned JSON persistence, exact continuation and prospective seed replication. Qualification pending at new head.
+Phase VI: 4551b7541efe5470d8627066940f5878b01a426c; inspect push 49491985499 and PR 49491992656.
+Phase VII: learned sensory abstraction, randomized causal confirmation, evolved topology and online reward memory in a common interaction. CI pending.
 
-Next: close integration gaps with causal tests, abstraction and evolved controllers in the online lifecycle; broaden worlds and evaluate scientific limitations. Do not equate any metric with consciousness. No merge without user approval.
+Next: checkpoint integration for the new organism, persistent social populations and more heterogeneous environments, independent evidence audit. Do not equate any metric with consciousness. No merge without user approval.

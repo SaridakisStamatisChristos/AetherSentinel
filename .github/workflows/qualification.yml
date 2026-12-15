@@ -33,6 +33,10 @@ jobs:
         shell: bash
       - run: python -m sentinel.phase6 --seeds 12 --seed-offset 10000 > phase6-replication.json
         shell: bash
+      - run: python -m sentinel.phase7 --seeds 12 > phase7.json
+        shell: bash
+      - run: python -m sentinel.phase7 --seeds 12 --seed-offset 20000 > phase7-replication.json
+        shell: bash
       - run: python -c "import hashlib,pathlib,json; print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(pathlib.Path('.').glob('*.json')) if p.name != 'evidence-sha256.json'},sort_keys=True))" > evidence-sha256.json
         shell: bash
       - uses: actions/upload-artifact@v4
@@ -46,4 +50,6 @@ jobs:
             phase5.json
             phase6.json
             phase6-replication.json
+            phase7.json
+            phase7-replication.json
             evidence-sha256.json
