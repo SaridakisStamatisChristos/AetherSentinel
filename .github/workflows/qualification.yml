@@ -47,6 +47,8 @@ jobs:
         shell: bash
       - run: python -c "import hashlib,pathlib,json; print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(pathlib.Path('.').glob('*.json')) if p.name != 'evidence-sha256.json'},sort_keys=True))" > evidence-sha256.json
         shell: bash
+      - run: python -m sentinel.evidence . > evidence-audit.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: experiment-${{ matrix.os }}-${{ matrix.python }}
@@ -65,3 +67,4 @@ jobs:
             phase9.json
             phase9-replication.json
             evidence-sha256.json
+            evidence-audit.json

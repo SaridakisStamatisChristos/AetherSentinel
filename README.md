@@ -1,4 +1,4 @@
-# AetherSentinel
+# AetherSentinel — v1.0.0rc1
 
 Artificial Cognitive Emergence Laboratory — a CPU-only, standard-library research implementation inspired by the archived Sentinel AI prototype.
 
@@ -25,7 +25,7 @@ The experiment compares an online adaptive contextual learner with a randomized 
 
 ## Research boundaries
 
-The initial environment is a deliberately small contextual bandit. The learner is supplied a sensor, actions, a memory representation and an exploration algorithm. It is not a blank-slate intelligence, a self-modifying agent, or an implementation of consciousness. Subsequent campaigns must add richer worlds, causal hypothesis tests, intrinsic motivation, calibrated self-modeling, evolution and social interaction.
+The initial environment is a deliberately small contextual bandit. The learner is supplied a sensor, actions, a memory representation and an exploration algorithm. It is not a blank-slate intelligence, a self-modifying agent, or an implementation of consciousness. Later phases provide bounded experiments in these capabilities; they are not one general-purpose cognitive organism.
 
 See [research directive](docs/RESEARCH.md) and [continuation](docs/CONTINUATION.md).
 
@@ -44,3 +44,5 @@ Phase VII connects learned representation, causal confirmation and evolved contr
 Phase VIII adds persistent populations, information-seeking probes, inherited controller changes and learned social signaling. See [protocol and limitations](docs/PHASE8.md).
 
 Phase IX adds resource-constrained demographic evolution, local curiosity and reproducible ecology checkpoints. See [protocol and limitations](docs/PHASE9.md).
+
+Phase X adds an executable evidence audit and reconciles the measured results. See [measured results](docs/RESULTS.md) and [release scope](docs/RELEASE_SCOPE.md). After extracting a complete CI evidence archive, run `python -m sentinel.evidence <directory>` to check its integrity and ecological trace accounting.

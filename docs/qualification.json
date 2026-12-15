@@ -53,7 +53,7 @@
       "id": "H",
       "status": "qualified_baseline",
       "test": "tests/test_phase4.py",
-      "limit": "bounded controller search; not integrated"
+      "limit": "bounded controller search, shared-world inheritance and separate ecology; not a universal architecture"
     },
     {
       "id": "I",
@@ -63,27 +63,23 @@
     },
     {
       "id": "J",
-      "status": "pending",
+      "status": "qualified_internal_baseline",
       "test": "tests/test_phase6.py",
-      "limit": "internal replication and snapshot integrity; external replication open"
+      "limit": "CI qualification and disjoint internal seed replication; external review open"
     }
   ],
   "open": [
-    "integration of causal, abstraction and evolution in a shared lifecycle",
-    "generalization across diverse environments",
+    "cross-world unified architecture",
+    "mid-interaction recovery",
     "independent external replication",
-    "persistent social populations"
+    "unrestricted open-ended evolution"
   ],
   "phase7": {
     "status": "qualified_baseline",
     "tests": "tests/test_phase7.py",
     "scope": "shared two-stage cognitive lifecycle",
     "remaining": [
-      "unified checkpoint and change adaptation",
-      "persistent social populations",
-      "integrated Bayesian curiosity",
-      "broader environmental generalization",
-      "independent external replication"
+      "generalization beyond finite shared two-stage world"
     ],
     "commit": "e610d54f3bb92fb7bd583bd6c4ecf836e0430579",
     "runs": [
@@ -104,7 +100,7 @@
     "tests": "tests/test_phase8.py",
     "scope": "persistent epoch-boundary populations; continual inherited search and active exploration",
     "remaining": [
-      "mid-episode population recovery",
+      "mid-epoch recovery",
       "unrestricted environmental generalization",
       "open-ended ecology",
       "independent external replication"
@@ -142,7 +138,7 @@
     ]
   },
   "phase9": {
-    "status": "pending",
+    "status": "qualified_baseline",
     "tests": "tests/test_phase9.py",
     "scope": "finite resource ecology with demographic evolution and adaptive experiments",
     "remaining": [
@@ -150,6 +146,28 @@
       "mid-interaction recovery",
       "independent external replication",
       "unbounded open-ended evolution"
+    ],
+    "commit": "d486d96aeb2d75ea03856c5eb38a610f050eb9fd",
+    "runs": [
+      49496629184,
+      49496636522
     ]
+  },
+  "phase10": {
+    "status": "pending",
+    "tests": "tests/test_evidence.py",
+    "scope": "release candidate evidence audit",
+    "prior_evidence": {
+      "commit": "d486d96aeb2d75ea03856c5eb38a610f050eb9fd",
+      "runs": [
+        49496629184,
+        49496636522
+      ],
+      "artifacts": [
+        16857564981,
+        16859070044
+      ],
+      "verified_files_per_archive": 13
+    }
   }
 }
