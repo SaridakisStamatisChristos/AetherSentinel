@@ -3,6 +3,6 @@
 Branch: research/cognitive-emergence.
 Historical archive SHA-256: ad4e3aa9c06a233169e5719fa71e14b9d5cdd88a14d3c4b6000ae3ad1ce698b9.
 
-Initial implementation: A/B/C core mechanisms and D one-step predictive baseline. Qualification pending CI. Recover branch head, inspect tests and workflow artifacts before proceeding. No merge without user approval.
+Phase I qualified at 123862d67042588b91dcf4ee4b41af252bcad567; CI run 49485593725 all four jobs green. Phase II adds delayed reward, history-conditioned terminal prediction, memory ablation and independent randomized causal holdout tests. Phase II CI pending; inspect current branch head and workflow results, retain negative evidence and repair any failures before promotion.
 
-Next: add stateful environments with delayed effects, learned observation representations and multi-step prediction, then explicit causal hypothesis testing (E). Preserve baseline results and compare matched seed/compute budgets. Retain all negative findings; no scripted awareness.
+Next: F intrinsic motivation with coverage and prediction-error controls, richer learned representations and multi-step dynamics, then G calibration and competence monitoring. E is only a finite contrast baseline, not complete. No merge without user approval.

@@ -11,6 +11,7 @@ Python 3.10+; no external runtime dependencies.
 ```sh
 python -m unittest discover -s tests -v
 python -m sentinel --steps 2000 --seeds 20
+python -m sentinel.phase2 --episodes 3000 --seeds 20
 ```
 
 The experiment compares an online adaptive contextual learner with a randomized non-learning baseline on matched exogenous random streams. A null world has no action-dependent reward. Prediction scores are prequential (prediction before observing the result). Each seed produces raw results; no performance claim is made without executing the experiment.
@@ -20,3 +21,5 @@ The experiment compares an online adaptive contextual learner with a randomized 
 The initial environment is a deliberately small contextual bandit. The learner is supplied a sensor, actions, a memory representation and an exploration algorithm. It is not a blank-slate intelligence, a self-modifying agent, or an implementation of consciousness. Subsequent campaigns must add richer worlds, causal hypothesis tests, intrinsic motivation, calibrated self-modeling, evolution and social interaction.
 
 See [research directive](docs/RESEARCH.md) and [continuation](docs/CONTINUATION.md).
+
+Phase II introduces a delayed-reward world, temporal memory ablation and randomized causal confirmation. See [protocol and limitations](docs/PHASE2.md).

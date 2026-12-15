@@ -21,7 +21,11 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m sentinel --steps 2000 --seeds 20 > experiment.json
         shell: bash
+      - run: python -m sentinel.phase2 --episodes 3000 --seeds 20 > phase2.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: experiment-${{ matrix.os }}-${{ matrix.python }}
-          path: experiment.json
+          path: |
+            experiment.json
+            phase2.json
