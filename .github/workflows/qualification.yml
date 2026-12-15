@@ -27,6 +27,8 @@ jobs:
         shell: bash
       - run: python -m sentinel.phase4 --seeds 12 > phase4.json
         shell: bash
+      - run: python -m sentinel.phase5 --seeds 12 --rounds 8000 --steps 800 > phase5.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: experiment-${{ matrix.os }}-${{ matrix.python }}
@@ -35,3 +37,4 @@ jobs:
             phase2.json
             phase3.json
             phase4.json
+            phase5.json
