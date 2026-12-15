@@ -50,6 +50,7 @@ class CognitiveAgent:
         self.losses=[0.6]*len(DEPTHS)
         self.transfer_loss=[0.5,0.5]
         self.steps=0
+        self.plan_expansions=0
 
     def begin(self):
         if self.active:
@@ -146,6 +147,7 @@ class CognitiveAgent:
             if remaining <= 0:
                 return 0.0
             remaining-=1
+            self.plan_expansions+=1
             dist,n,w=self._distribution(depth,trail,percept,action)
             if not dist:
                 return 0.8

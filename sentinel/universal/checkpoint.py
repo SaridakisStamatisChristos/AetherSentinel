@@ -21,9 +21,9 @@ def _read_percept(p):
 def dump_agent(a):
     if type(a) is not CognitiveAgent or a.active:
         raise ValueError("checkpoint requires a closed world boundary")
-    payload={"schema":1,"capacity":a.bank.capacity,"local_capacity":a.local_capacity,
+    payload={"schema":2,"capacity":a.bank.capacity,"local_capacity":a.local_capacity,
              "horizon":a.horizon,"exploration":a.exploration,"transfer":a.transfer,
-             "random_policy":a.random_policy,"steps":a.steps,"rng":a.rng.getstate(),
+             "random_policy":a.random_policy,"steps":a.steps,"plan_expansions":a.plan_expansions,"rng":a.rng.getstate(),
              "events":[[[[_percept(p),action] for p,action in e.trail],
                         _percept(e.observation),e.action,e.outcome.reward,
                         _percept(e.outcome.next) if e.outcome.next is not None else None]
@@ -42,7 +42,7 @@ def load_agent(data):
         p=envelope["payload"]
         if not hmac.compare_digest(envelope["sha256"],hashlib.sha256(canonical(p)).hexdigest()):
             raise ValueError("checksum mismatch")
-        if type(p["schema"]) is not int or p["schema"]!=1:
+        if type(p["schema"]) is not int or p["schema"]!=2:
             raise ValueError("invalid schema")
         a=CognitiveAgent(0,capacity=p["capacity"],local_capacity=p["local_capacity"],
                          horizon=p["horizon"],exploration=p["exploration"],
@@ -51,6 +51,9 @@ def load_agent(data):
             raise ValueError("invalid history length")
         if len(p["events"])>p["steps"] or (not a.transfer and p["events"]):
             raise ValueError("inconsistent history")
+        if type(p["plan_expansions"]) is not int or p["plan_expansions"]<0:
+            raise ValueError("invalid planning count")
+        a.plan_expansions=p["plan_expansions"]
         a.steps=p["steps"]
         a.rng.setstate(_rng(p["rng"]))
         for trail,obs,action,reward,nxt in p["events"]:

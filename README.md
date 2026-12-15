@@ -60,3 +60,5 @@ U3 adds competing exact, relational and compositional models over shared experie
 U4 adds randomized action-effect confirmation and inherited finite-state representation routing with held-out promotion. Run `python -m sentinel.universal.phase4 --seeds 4`; see [U4 protocol and limitations](docs/CROSS_WORLD_U4.md).
 
 U5 uses the same integrated cognitive agent for individual foraging, learned signaling and demographic resource ecology. Run `python -m sentinel.universal.phase5 --seeds 4 --steps 300`; see [U5 protocol and limitations](docs/CROSS_WORLD_U5.md).
+
+U6 adds active-state checkpoints for integrated agents, registered structured sessions and ecological populations, plus planner expansion accounting. Run `python -m sentinel.universal.phase6 --seeds 4`; see [U6 protocol and limitations](docs/CROSS_WORLD_U6.md).
