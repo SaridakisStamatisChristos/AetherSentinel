@@ -18,6 +18,7 @@ python -m sentinel.phase5 --seeds 12 --rounds 8000 --steps 800
 python -m sentinel.phase6 --seeds 12
 python -m sentinel.phase7 --seeds 12
 python -m sentinel.phase8 --seeds 4
+python -m sentinel.phase9 --seeds 8 --steps 200
 ```
 
 The experiment compares an online adaptive contextual learner with a randomized non-learning baseline on matched exogenous random streams. A null world has no action-dependent reward. Prediction scores are prequential (prediction before observing the result). Each seed produces raw results; no performance claim is made without executing the experiment.
@@ -41,3 +42,5 @@ Phase VI adds bounded adaptive transition memory, a changing environment, JSON s
 Phase VII connects learned representation, causal confirmation and evolved control in a shared experimental lifecycle. See [protocol and limitations](docs/PHASE7.md).
 
 Phase VIII adds persistent populations, information-seeking probes, inherited controller changes and learned social signaling. See [protocol and limitations](docs/PHASE8.md).
+
+Phase IX adds resource-constrained demographic evolution, local curiosity and reproducible ecology checkpoints. See [protocol and limitations](docs/PHASE9.md).

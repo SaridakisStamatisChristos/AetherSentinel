@@ -1,0 +1,15 @@
+# Phase IX — resource-constrained cognitive ecology
+
+Phase VIII qualified on Python 3.13 and 3.14 on Linux and Windows at 3e14d9c9f0ad1d2a2a9ff782051df14090ab5ba8 (push 49493748894, PR 49493755490). Earlier Python 3.10/3.12 results remain historical.
+
+## Design
+
+A finite two-patch resource environment regenerates stock up to a specified cap. Each individual uses a finite-state inherited controller, bounded recent observations and the existing Bayesian information-gain mechanism. An interaction costs one energy unit; optional experimentation costs an additional unit. Successful actions transfer at most five units of actual patch stock to the individual. Observable binary response and realized resource transfer are distinct. Birth transfers a fixed amount of parent energy to a mutated child when the reproduction threshold and population cap permit. Zero energy after the interaction causes death. Newborns cannot act until the next tick, and extinction is absorbing. No externally inserted replacement organisms. All mutation operations and ancestry are retained in tick traces. No hidden preferred action is supplied to the agent.
+
+Exact integer accounting: total stored resource plus organism energy at tick end equals the prior total plus actual regeneration minus metabolism and experimentation. Resource transfers and reproduction preserve that total. The environment is deliberately bounded, with a designed binary action space, finite genome grammar, and engineered reproduction and experiment thresholds. This is a separate ecology experiment, not yet a merger of every earlier cognitive module. It does not claim open-ended evolution.
+
+## Evaluation
+
+Eight primary and eight disjoint replication seeds, 200 ticks, structured, action-independent null and low-regeneration conditions. Compare adaptive information-seeking, uniform probe selection, genome-only action selection, and no-mutation inheritance. The genome-only arm still records observations and produces predictions for evaluation, but uses only its genome for action choice. Probe counts and demographic histories differ across arms because resource budgets and survival are endogenous. Seed pairing gives common exogenous draws for matching tick/individual IDs, not matching lineages or equal realized interactions. The resource rules reverse at the midpoint. Report all demographic outcomes including extinction, actual interaction counts, harvest, genotype diversity, prediction error, birth/death and energy balance. No claim that any arm is superior without measured evidence.
+
+Canonical JSON snapshots store all living genomes, internal controller states, local memories, demographic counts, resource stocks and tick. RNG streams are deterministic functions of seed, tick and identity. Recovery is between ticks, not during an atomic interaction. Checksums are integrity checks, not signatures. Tests check exact replay, energy balance, resource bounds, birth transfer, inherited mutation, null control and absorbing extinction. Independent external replication remains open.

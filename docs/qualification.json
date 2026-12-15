@@ -100,7 +100,7 @@
     ]
   },
   "phase8": {
-    "status": "pending",
+    "status": "qualified_baseline",
     "tests": "tests/test_phase8.py",
     "scope": "persistent epoch-boundary populations; continual inherited search and active exploration",
     "remaining": [
@@ -108,6 +108,11 @@
       "unrestricted environmental generalization",
       "open-ended ecology",
       "independent external replication"
+    ],
+    "commit": "3e14d9c9f0ad1d2a2a9ff782051df14090ab5ba8",
+    "runs": [
+      49493748894,
+      49493755490
     ]
   },
   "runtime_matrix": {
@@ -120,7 +125,7 @@
       "ubuntu-latest",
       "windows-latest"
     ],
-    "status": "pending_requalification",
+    "status": "qualified_baseline",
     "historical_versions": [
       "3.10",
       "3.12"
@@ -129,6 +134,22 @@
     "historical_phase8_runs": [
       49493205241,
       49493210857
+    ],
+    "commit": "3e14d9c9f0ad1d2a2a9ff782051df14090ab5ba8",
+    "runs": [
+      49493748894,
+      49493755490
+    ]
+  },
+  "phase9": {
+    "status": "pending",
+    "tests": "tests/test_phase9.py",
+    "scope": "finite resource ecology with demographic evolution and adaptive experiments",
+    "remaining": [
+      "cross-world shared cognitive architecture",
+      "mid-interaction recovery",
+      "independent external replication",
+      "unbounded open-ended evolution"
     ]
   }
 }
