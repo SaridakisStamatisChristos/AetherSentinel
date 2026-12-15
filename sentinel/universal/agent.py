@@ -101,8 +101,10 @@ class CognitiveAgent:
         reliability=math.exp(-8*max(0,self.transfer_loss[1]-self.transfer_loss[0]))
         strength=min(6,m)*reliability
         if not local:
-            # At a new context, still allow a prior but attenuate confidence.
-            return prior,n,reliability
+            # Reject an unsupported prior after enough adverse target evidence.
+            if reliability < 0.25:
+                return {},n,0.0
+            return prior,n,1.0
         weight=strength/(n+strength)
         mixed={o:p*(1-weight) for o,p in local.items()}
         for o,p in prior.items():
@@ -130,6 +132,9 @@ class CognitiveAgent:
     def _plan(self,obs):
         depth=self.depth
         initial=self.trail[-depth:] if depth else ()
+        # A separate equal expansion budget per root action bounds model-based
+        # planning even in high-branching stochastic worlds.
+        remaining=0
 
         @lru_cache(None)
         def value(trail,percept,h):
@@ -137,18 +142,33 @@ class CognitiveAgent:
 
         @lru_cache(None)
         def q(trail,percept,action,h):
+            nonlocal remaining
+            if remaining <= 0:
+                return 0.0
+            remaining-=1
             dist,n,w=self._distribution(depth,trail,percept,action)
             if not dist:
                 return 0.8
             nxt_trail=(trail+((percept,action),))[-depth:] if depth else ()
-            expected=sum(p*(o.reward+(0.95*value(nxt_trail,o.next,h-1)
-                                     if o.next is not None and h>1 else 0.0))
-                         for o,p in dist.items())
+            # Bound the number of successor branches. Omitted probability
+            # mass receives zero continuation value, not renormalization.
+            expected=sum(p*o.reward for o,p in dist.items())
+            ordered=sorted(dist.items(),key=lambda item:(-item[1],item[0].reward,
+                           item[0].next.symbol if item[0].next else '',
+                           item[0].next.actions if item[0].next else ()))
+            if h>1:
+                expected+=sum(0.95*p*value(nxt_trail,o.next,h-1)
+                              for o,p in ordered[:8] if o.next is not None)
             return expected
 
-        return [q(initial,obs,a,self.horizon)+0.15/math.sqrt(
-                    sum(self.local.counts(depth,initial,obs,a).values())+1)
-                for a in obs.actions]
+        scores=[]
+        for action in obs.actions:
+            q.cache_clear()
+            value.cache_clear()
+            remaining=128
+            scores.append(q(initial,obs,action,self.horizon)+0.15/math.sqrt(
+                sum(self.local.counts(depth,initial,obs,action).values())+1))
+        return scores
 
     def choose(self,observation):
         if not self.active or self.pending is not None:

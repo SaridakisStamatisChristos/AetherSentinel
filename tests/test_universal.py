@@ -135,3 +135,32 @@ class UniversalTests(unittest.TestCase):
         a.observe(Outcome(0,p))
         with self.assertRaises(ValueError):
             a.choose(q)
+
+    def test_planner_prefers_delayed_return(self):
+        agent=CognitiveAgent(1,exploration=0,transfer=False)
+        start=Percept("start",("bad","good"))
+        finish=Percept("finish",("collect",))
+        agent.begin()
+        for _ in range(20):
+            agent.local.store(Event((),start,"bad",Outcome(0.2,None)))
+            agent.local.store(Event((),start,"good",Outcome(0,finish)))
+            agent.local.store(Event(((start,"good"),),finish,"collect",Outcome(1,None)))
+        self.assertEqual(agent.choose(start).action,"good")
+
+    def test_reject_unobserved_prior_after_negative_transfer(self):
+        agent=CognitiveAgent(1,exploration=0)
+        x,y=Percept("x",("a",)),Percept("y",("a",))
+        agent.begin()
+        for p in (x,y):
+            for _ in range(30):
+                agent.choose(p)
+                agent.observe(Outcome(1,None))
+        agent.end()
+        agent.begin()
+        for _ in range(120):
+            agent.choose(x)
+            agent.observe(Outcome(0,None))
+        prediction,_,weight=agent.estimate(y,"a")
+        self.assertEqual(weight,0)
+        self.assertEqual(prediction,0.5)
+        agent.end()
