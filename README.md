@@ -15,6 +15,7 @@ python -m sentinel.phase2 --episodes 3000 --seeds 20
 python -m sentinel.phase3 --seeds 20 --steps 240
 python -m sentinel.phase4 --seeds 12
 python -m sentinel.phase5 --seeds 12 --rounds 8000 --steps 800
+python -m sentinel.phase6 --seeds 12
 ```
 
 The experiment compares an online adaptive contextual learner with a randomized non-learning baseline on matched exogenous random streams. A null world has no action-dependent reward. Prediction scores are prequential (prediction before observing the result). Each seed produces raw results; no performance claim is made without executing the experiment.
@@ -32,3 +33,5 @@ Phase III adds reward-free curiosity, sensory abstraction, confidence calibratio
 Phase IV learns transition dynamics for planning and evolves bounded finite-state controller structures. See [protocol and limitations](docs/PHASE4.md).
 
 Phase V adds decentralized communication and an integrated online cognitive lifecycle. See [protocol and limitations](docs/PHASE5.md).
+
+Phase VI adds bounded adaptive transition memory, a changing environment, JSON session persistence and replication. See [protocol and limitations](docs/PHASE6.md) and [qualification ledger](docs/qualification.json).

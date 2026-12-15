@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "scope": "finite-world experimental baselines",
+  "prior_verified_commit": "1e5d44ffaa5f217269dc7d5ad56b5f744d35422e",
+  "prior_verified_runs": [
+    49491520418,
+    49491525773
+  ],
+  "campaigns": [
+    {
+      "id": "A",
+      "status": "qualified_baseline",
+      "test": "tests/test_core.py",
+      "limit": "fixed finite-world replay"
+    },
+    {
+      "id": "B",
+      "status": "qualified_baseline",
+      "test": "tests/test_core.py",
+      "limit": "binary/finite sensor interfaces"
+    },
+    {
+      "id": "C",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase2.py",
+      "limit": "bounded episodic and sequence memory"
+    },
+    {
+      "id": "D",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase4.py",
+      "limit": "finite-horizon planning"
+    },
+    {
+      "id": "E",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase2.py",
+      "limit": "predefined finite causal contrasts"
+    },
+    {
+      "id": "F",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase3.py",
+      "limit": "fixed Bayesian family curiosity"
+    },
+    {
+      "id": "G",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase3.py",
+      "limit": "confidence calibration under limited model family"
+    },
+    {
+      "id": "H",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase4.py",
+      "limit": "bounded controller search; not integrated"
+    },
+    {
+      "id": "I",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase5.py",
+      "limit": "binary signaling game"
+    },
+    {
+      "id": "J",
+      "status": "pending",
+      "test": "tests/test_phase6.py",
+      "limit": "internal replication and snapshot integrity; external replication open"
+    }
+  ],
+  "open": [
+    "integration of causal, abstraction and evolution in a shared lifecycle",
+    "generalization across diverse environments",
+    "independent external replication",
+    "persistent social populations"
+  ]
+}
