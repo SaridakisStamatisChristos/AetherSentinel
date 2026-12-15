@@ -56,3 +56,5 @@ Phase X adds an executable evidence audit and reconciles the measured results. S
 The research branch introduces a common environment contract, persistent transfer memory and a single adaptive decision architecture. Run `python -m sentinel.universal.experiment --seeds 4`. See [directive and limitations](docs/CROSS_WORLD_DIRECTIVE.md) and [continuation](docs/CROSS_WORLD_CONTINUATION.md). v1.0 is the frozen reference; this extension is not a qualified release.
 
 U3 adds competing exact, relational and compositional models over shared experiences. Run `python -m sentinel.universal.phase3 --seeds 4`; see [U3 protocol and limitations](docs/CROSS_WORLD_U3.md).
+
+U4 adds randomized action-effect confirmation and inherited finite-state representation routing with held-out promotion. Run `python -m sentinel.universal.phase4 --seeds 4`; see [U4 protocol and limitations](docs/CROSS_WORLD_U4.md).
