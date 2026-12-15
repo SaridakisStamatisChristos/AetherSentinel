@@ -47,8 +47,8 @@ class IntegrationTests(unittest.TestCase):
         g,f,ledger=evolve_controller(table,4)
         self.assertEqual(len(f.nodes),1)
         self.assertEqual(len(ledger),252)
-        self.assertGreaterEqual(sum(table[c,*g.outputs((c,0))] for c in (0,1)),
-                                sum(table[c,*f.outputs((c,0))] for c in (0,1)))
+        self.assertGreaterEqual(sum(table[(c,)+g.outputs((c,0))] for c in (0,1)),
+                                sum(table[(c,)+f.outputs((c,0))] for c in (0,1)))
         for row in ledger:
             if row["parent"] is not None:
                 p=ledger[row["parent"]]

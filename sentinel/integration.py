@@ -105,7 +105,7 @@ def evolve_controller(table,seed,*,population=12,generations=20,max_nodes=6):
     rng = random.Random(seed)
     ledger = []
     def record(genome,parent,operation,generation):
-        score = sum(table[c,*genome.outputs((c,0))] for c in (0,1))/2
+        score = sum(table[(c,)+genome.outputs((c,0))] for c in (0,1))/2
         i = len(ledger)
         ledger.append({"id":i,"parent":parent,"operation":operation,"generation":generation,
                        "nodes":genome.nodes,"score":score})
@@ -140,7 +140,7 @@ class LearnedPolicy:
     def _plan(self,c):
         # Exhaustive two-step return maximization, using fitted outcomes only.
         return max(((a,b) for a in (0,1) for b in (0,1)),
-                   key=lambda ab:(self.table[c,*ab],-ab[0],-ab[1]))
+                   key=lambda ab:(self.table[(c,)+ab],-ab[0],-ab[1]))
 
     def first(self,token):
         c = self.abstraction.encode(token)
