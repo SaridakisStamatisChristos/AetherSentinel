@@ -1,0 +1,22 @@
+# AetherSentinel
+
+Artificial Cognitive Emergence Laboratory — a CPU-only, standard-library research implementation inspired by the archived Sentinel AI prototype.
+
+The project studies measurable adaptive behavior, not subjective consciousness. The original is preserved at `archive/sentinel_original.py` and is never imported by the new runtime.
+
+## Run
+
+Python 3.10+; no external runtime dependencies.
+
+```sh
+python -m unittest discover -s tests -v
+python -m sentinel --steps 2000 --seeds 20
+```
+
+The experiment compares an online adaptive contextual learner with a randomized non-learning baseline on matched exogenous random streams. A null world has no action-dependent reward. Prediction scores are prequential (prediction before observing the result). Each seed produces raw results; no performance claim is made without executing the experiment.
+
+## Research boundaries
+
+The initial environment is a deliberately small contextual bandit. The learner is supplied a sensor, actions, a memory representation and an exploration algorithm. It is not a blank-slate intelligence, a self-modifying agent, or an implementation of consciousness. Subsequent campaigns must add richer worlds, causal hypothesis tests, intrinsic motivation, calibrated self-modeling, evolution and social interaction.
+
+See [research directive](docs/RESEARCH.md) and [continuation](docs/CONTINUATION.md).
