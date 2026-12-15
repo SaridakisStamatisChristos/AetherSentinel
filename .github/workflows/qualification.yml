@@ -1,0 +1,103 @@
+name: Sentinel qualification
+on:
+  push:
+    branches: [main, "research/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    strategy:
+      matrix:
+        python: ["3.13", "3.14"]
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python -m sentinel --steps 2000 --seeds 20 > experiment.json
+        shell: bash
+      - run: python -m sentinel.phase2 --episodes 3000 --seeds 20 > phase2.json
+        shell: bash
+      - run: python -m sentinel.phase3 --seeds 20 --steps 240 > phase3.json
+        shell: bash
+      - run: python -m sentinel.phase4 --seeds 12 > phase4.json
+        shell: bash
+      - run: python -m sentinel.phase5 --seeds 12 --rounds 8000 --steps 800 > phase5.json
+        shell: bash
+      - run: python -m sentinel.phase6 --seeds 12 > phase6.json
+        shell: bash
+      - run: python -m sentinel.phase6 --seeds 12 --seed-offset 10000 > phase6-replication.json
+        shell: bash
+      - run: python -m sentinel.phase7 --seeds 12 > phase7.json
+        shell: bash
+      - run: python -m sentinel.phase7 --seeds 12 --seed-offset 20000 > phase7-replication.json
+        shell: bash
+      - run: python -m sentinel.phase8 --seeds 4 > phase8.json
+        shell: bash
+      - run: python -m sentinel.phase8 --seeds 4 --seed-offset 30000 > phase8-replication.json
+        shell: bash
+      - run: python -m sentinel.phase9 --seeds 8 --steps 200 > phase9.json
+        shell: bash
+      - run: python -m sentinel.phase9 --seeds 8 --steps 200 --seed-offset 40000 > phase9-replication.json
+        shell: bash
+      - run: python -c "import hashlib,pathlib,json; print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(pathlib.Path('.').glob('*.json')) if p.name != 'evidence-sha256.json'},sort_keys=True))" > evidence-sha256.json
+        shell: bash
+      - run: python -m sentinel.evidence . > evidence-audit.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experiment-${{ matrix.os }}-${{ matrix.python }}
+          path: |
+            experiment.json
+            phase2.json
+            phase3.json
+            phase4.json
+            phase5.json
+            phase6.json
+            phase6-replication.json
+            phase7.json
+            phase7-replication.json
+            phase8.json
+            phase8-replication.json
+            phase9.json
+            phase9-replication.json
+            evidence-sha256.json
+            evidence-audit.json
+
+  publish-v1:
+    needs: qualification
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release AetherSentinel v1.0.0')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/download-artifact@v4
+        with:
+          name: experiment-ubuntu-latest-3.14
+          path: release-evidence
+      - name: Validate release version and evidence
+        run: |
+          python -c "from sentinel import __version__; import sys; sys.exit(0 if __version__ == '1.0.0' else 1)"
+          python -m sentinel.evidence release-evidence
+          python -c "from pathlib import Path; from zipfile import ZipFile, ZIP_DEFLATED; root=Path('release-evidence'); z=ZipFile('aethersentinel-v1.0.0-evidence.zip','w',ZIP_DEFLATED); [z.write(p,p.name) for p in sorted(root.glob('*.json'))]; z.close()"
+      - name: Publish qualified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it."
+            exit 1
+          fi
+          gh release create v1.0.0 aethersentinel-v1.0.0-evidence.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "AetherSentinel v1.0.0" --notes-file docs/RELEASE_NOTES.md

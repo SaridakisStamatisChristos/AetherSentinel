@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "scope": "finite-world experimental baselines",
+  "prior_verified_commit": "1e5d44ffaa5f217269dc7d5ad56b5f744d35422e",
+  "prior_verified_runs": [
+    49491520418,
+    49491525773
+  ],
+  "campaigns": [
+    {
+      "id": "A",
+      "status": "qualified_baseline",
+      "test": "tests/test_core.py",
+      "limit": "fixed finite-world replay"
+    },
+    {
+      "id": "B",
+      "status": "qualified_baseline",
+      "test": "tests/test_core.py",
+      "limit": "binary/finite sensor interfaces"
+    },
+    {
+      "id": "C",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase2.py",
+      "limit": "bounded episodic and sequence memory"
+    },
+    {
+      "id": "D",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase4.py",
+      "limit": "finite-horizon planning"
+    },
+    {
+      "id": "E",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase2.py",
+      "limit": "predefined finite causal contrasts"
+    },
+    {
+      "id": "F",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase3.py",
+      "limit": "fixed Bayesian family curiosity"
+    },
+    {
+      "id": "G",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase3.py",
+      "limit": "confidence calibration under limited model family"
+    },
+    {
+      "id": "H",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase4.py",
+      "limit": "bounded controller search, shared-world inheritance and separate ecology; not a universal architecture"
+    },
+    {
+      "id": "I",
+      "status": "qualified_baseline",
+      "test": "tests/test_phase5.py",
+      "limit": "binary signaling game"
+    },
+    {
+      "id": "J",
+      "status": "qualified_internal_baseline",
+      "test": "tests/test_phase6.py",
+      "limit": "CI qualification and disjoint internal seed replication; external review open"
+    }
+  ],
+  "open": [
+    "cross-world unified architecture",
+    "mid-interaction recovery",
+    "independent external replication",
+    "unrestricted open-ended evolution"
+  ],
+  "phase7": {
+    "status": "qualified_baseline",
+    "tests": "tests/test_phase7.py",
+    "scope": "shared two-stage cognitive lifecycle",
+    "remaining": [
+      "generalization beyond finite shared two-stage world"
+    ],
+    "commit": "e610d54f3bb92fb7bd583bd6c4ecf836e0430579",
+    "runs": [
+      49492624742,
+      49492631375
+    ]
+  },
+  "phase6": {
+    "status": "qualified_baseline",
+    "commit": "4551b7541efe5470d8627066940f5878b01a426c",
+    "runs": [
+      49491985499,
+      49491992656
+    ]
+  },
+  "phase8": {
+    "status": "qualified_baseline",
+    "tests": "tests/test_phase8.py",
+    "scope": "persistent epoch-boundary populations; continual inherited search and active exploration",
+    "remaining": [
+      "mid-epoch recovery",
+      "unrestricted environmental generalization",
+      "open-ended ecology",
+      "independent external replication"
+    ],
+    "commit": "3e14d9c9f0ad1d2a2a9ff782051df14090ab5ba8",
+    "runs": [
+      49493748894,
+      49493755490
+    ]
+  },
+  "runtime_matrix": {
+    "minimum": "3.13",
+    "supported": [
+      "3.13",
+      "3.14"
+    ],
+    "os": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "status": "qualified_baseline",
+    "historical_versions": [
+      "3.10",
+      "3.12"
+    ],
+    "historical_phase8_commit": "8fef911163333131c17e655020334e0ed8eccbdf",
+    "historical_phase8_runs": [
+      49493205241,
+      49493210857
+    ],
+    "commit": "3e14d9c9f0ad1d2a2a9ff782051df14090ab5ba8",
+    "runs": [
+      49493748894,
+      49493755490
+    ]
+  },
+  "phase9": {
+    "status": "qualified_baseline",
+    "tests": "tests/test_phase9.py",
+    "scope": "finite resource ecology with demographic evolution and adaptive experiments",
+    "remaining": [
+      "cross-world shared cognitive architecture",
+      "mid-interaction recovery",
+      "independent external replication",
+      "unbounded open-ended evolution"
+    ],
+    "commit": "d486d96aeb2d75ea03856c5eb38a610f050eb9fd",
+    "runs": [
+      49496629184,
+      49496636522
+    ]
+  },
+  "phase10": {
+    "status": "qualified_baseline",
+    "tests": "tests/test_evidence.py",
+    "scope": "release candidate evidence audit",
+    "prior_evidence": {
+      "commit": "d486d96aeb2d75ea03856c5eb38a610f050eb9fd",
+      "runs": [
+        49496629184,
+        49496636522
+      ],
+      "artifacts": [
+        16857564981,
+        16859070044
+      ],
+      "verified_files_per_archive": 13
+    },
+    "commit": "49a1432677f44bea26ae468e19c23b787fc6c685",
+    "runs": [
+      49498446528,
+      49498452954
+    ],
+    "tests_passed": 106
+  },
+  "release": {
+    "version": "1.0.0",
+    "license": "MIT",
+    "qualification": "promotion_pending",
+    "qualified_candidate": "49a1432677f44bea26ae468e19c23b787fc6c685",
+    "qualified_candidate_runs": [
+      49498446528,
+      49498452954
+    ]
+  }
+}
