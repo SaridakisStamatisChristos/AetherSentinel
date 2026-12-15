@@ -1,4 +1,4 @@
-# AetherSentinel — v1.0.0
+# AetherSentinel — v2.0.0
 
 Artificial Cognitive Emergence Laboratory — a CPU-only, standard-library research implementation inspired by the archived Sentinel AI prototype.
 
@@ -50,3 +50,17 @@ Phase X adds an executable evidence audit and reconciles the measured results. S
 ## License
 
 [MIT](LICENSE).
+
+## Cross-world cognitive architecture
+
+The v2 architecture introduces a common environment contract, persistent transfer memory and a single adaptive decision architecture. Run `python -m sentinel.universal.experiment --seeds 4`. See [directive and limitations](docs/CROSS_WORLD_DIRECTIVE.md) and [continuation](docs/CROSS_WORLD_CONTINUATION.md). v1.0 is the frozen reference; the v2 release candidate passed the complete qualification matrix.
+
+U3 adds competing exact, relational and compositional models over shared experiences. Run `python -m sentinel.universal.phase3 --seeds 4`; see [U3 protocol and limitations](docs/CROSS_WORLD_U3.md).
+
+U4 adds randomized action-effect confirmation and inherited finite-state representation routing with held-out promotion. Run `python -m sentinel.universal.phase4 --seeds 4`; see [U4 protocol and limitations](docs/CROSS_WORLD_U4.md).
+
+U5 uses the same integrated cognitive agent for individual foraging, learned signaling and demographic resource ecology. Run `python -m sentinel.universal.phase5 --seeds 4 --steps 300`; see [U5 protocol and limitations](docs/CROSS_WORLD_U5.md).
+
+U6 adds active-state checkpoints for integrated agents, registered structured sessions and ecological populations, plus planner expansion accounting. Run `python -m sentinel.universal.phase6 --seeds 4`; see [U6 protocol and limitations](docs/CROSS_WORLD_U6.md).
+
+U7 adds mixed-interface lifetimes, new task families and a cross-world evidence auditor. Run `python -m sentinel.universal.phase7 --seeds 4`. See [measured U1–U5 results](docs/CROSS_WORLD_RESULTS.md) and [U7 scope](docs/CROSS_WORLD_U7.md). The published v1.0.0 reference is unchanged. See [final qualification](docs/CROSS_WORLD_QUALIFICATION.json), [U6/U7 results](docs/CROSS_WORLD_FINAL_RESULTS.md), and [v2 scope](docs/RELEASE_SCOPE_V2.md). Public v2 publication requires explicit owner approval, merge and successful main-branch CI.
