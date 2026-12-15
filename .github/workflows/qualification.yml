@@ -162,3 +162,41 @@ jobs:
             exit 1
           fi
           gh release create v1.0.0 aethersentinel-v1.0.0-evidence.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "AetherSentinel v1.0.0" --notes-file docs/RELEASE_NOTES.md
+
+  publish-v2:
+    needs: [qualification, cross-world]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release AetherSentinel v2.0.0')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/download-artifact@v4
+        with:
+          name: experiment-ubuntu-latest-3.14
+          path: release-v1-evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-world-ubuntu-latest-3.14
+          path: release-v2-evidence
+      - name: Validate release version and both evidence suites
+        run: |
+          python -c "from sentinel import __version__; import sys; sys.exit(0 if __version__ == '2.0.0' else 1)"
+          python -m sentinel.evidence release-v1-evidence
+          python -m sentinel.universal.evidence release-v2-evidence
+          python -c "from pathlib import Path; from zipfile import ZipFile, ZIP_DEFLATED; z=ZipFile('aethersentinel-v2.0.0-evidence.zip','w',ZIP_DEFLATED); [z.write(p,str(p)) for root in ('release-v1-evidence','release-v2-evidence') for p in sorted(Path(root).glob('*.json'))]; z.close()"
+      - name: Publish qualified v2 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v2.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it."
+            exit 1
+          fi
+          gh release create v2.0.0 aethersentinel-v2.0.0-evidence.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "AetherSentinel v2.0.0" --notes-file docs/RELEASE_NOTES_V2.md

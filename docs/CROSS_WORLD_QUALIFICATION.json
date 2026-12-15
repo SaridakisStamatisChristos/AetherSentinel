@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "version": "2.0.0",
+  "candidate": "3f964386e1e53c96220b88de32420233de0dc2a9",
+  "candidate_runs": [
+    49506532914,
+    49506540671
+  ],
+  "tests_passed": 177,
+  "matrix_jobs_passed": 16,
+  "platforms": [
+    "ubuntu-latest",
+    "windows-latest"
+  ],
+  "python": [
+    "3.13",
+    "3.14"
+  ],
+  "campaigns": {
+    "U1": "qualified_scoped_baseline",
+    "U2": "qualified_scoped_baseline",
+    "U3": "qualified_scoped_baseline",
+    "U4": "qualified_scoped_baseline",
+    "U5": "qualified_scoped_baseline",
+    "U6": "qualified_scoped_baseline",
+    "U7": "qualified_scoped_baseline"
+  },
+  "evidence": {
+    "artifacts": [
+      16862843132,
+      16861689715
+    ],
+    "files_per_artifact": 12,
+    "interaction_rows": 421200,
+    "ecology_ticks": 28800,
+    "recovery_cases": 80,
+    "null_confirmations": 0
+  },
+  "promotion": "pending_exact_head_ci_and_owner_merge_approval",
+  "external_replication": "open"
+}

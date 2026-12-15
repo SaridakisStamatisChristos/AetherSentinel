@@ -22,8 +22,8 @@ Frozen reference: v1.0 main merge 95cc61495e1adb545941c3076d37b560ea6cc332. Work
 | U3 | Learned compositional representations, relational/symbolic transfer, context drift and more heterogeneous held-out worlds | Qualified baseline |
 | U4 | Causal discovery/confirmation with feedback and online structural architecture adaptation | Qualified baseline |
 | U5 | Unified multi-agent/ecological participation, communication and resource costs | Qualified baseline |
-| U6 | Unified in-flight checkpoint/recovery and bounded compute accounting | Initial implementation, pending CI |
-| U7 | Prospective held-out suites, adversarial qualification, negative evidence and scoped release | Implemented, candidate CI pending |
+| U6 | Unified in-flight checkpoint/recovery and bounded compute accounting | Qualified baseline |
+| U7 | Prospective held-out suites, adversarial qualification, negative evidence and scoped release | Qualified baseline |
 
 ## U1/U2 protocol
 
@@ -33,4 +33,4 @@ The agent stores bounded recent events at three history depths, chooses the dept
 
 Compare one persistent agent with the identical agent disabling cross-world memory and a uniform random policy. Measure first 50, second half and all-step reward and prediction error. Delayed and chain rewards are per interaction, not per episode. Four primary seeds and four disjoint replication seeds starting at 50000. The novel task has a new action vocabulary, variable legal actions and fractional rewards. This is a finite discrete interface, not unrestricted continuous, text, visual, or multi-agent input. Exact agent-only replay is tested at world boundaries; whole-world and mid-interaction state are not yet integrated.
 
-No scientific superiority gate is asserted before measured evidence. A failed transfer or a random-policy win remains valid negative evidence. U3 is described in CROSS_WORLD_U3.md. U4 is described in CROSS_WORLD_U4.md. U5 is described in CROSS_WORLD_U5.md. U6 is described in CROSS_WORLD_U6.md. U7 is described in CROSS_WORLD_U7.md; candidate qualification remains pending.
+No scientific superiority gate is asserted before measured evidence. A failed transfer or a random-policy win remains valid negative evidence. U3 is described in CROSS_WORLD_U3.md. U4 is described in CROSS_WORLD_U4.md. U5 is described in CROSS_WORLD_U5.md. U6 is described in CROSS_WORLD_U6.md. U7 is described in CROSS_WORLD_U7.md; the scoped candidate has passed both full CI workflows. See CROSS_WORLD_FINAL_RESULTS.md.

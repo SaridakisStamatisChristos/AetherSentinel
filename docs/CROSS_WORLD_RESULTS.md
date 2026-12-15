@@ -19,3 +19,7 @@ Evidence: U5 exact head 65bdae91fd02cb8b661869fa9c4b7dc72c58e6, PR run 495036112
 | U5 scarce extinctions, intact / randomized / no inheritance / solo | 1 / 1 / 0 / 0 | 0 / 0 / 0 / 0 |
 
 U2 negative transfer is real during reversal; adaptation later recovers. U3 structural abstraction outperforms exact naming on some early tasks, but no-transfer abstraction also does well: representation choice is not equivalent to demonstrated knowledge transfer. Symmetric relational encoders lose orientation on sequences. U4 actual causal overrides improve source reward in the two suites; evolution alone is not consistently beneficial and promotes routers in null worlds. U5 intact signaling has modest descriptive advantage, with demographic differences and no population-wide superiority claim. Inheritance is not uniformly advantageous; solo behavior retains higher ordinary final population. All U5 reported energy accounting passed. No external replication or scientific peer review. Preserve all negative findings and seed traces.
+
+## Subsequent qualification
+
+See [final U6/U7 measured results](CROSS_WORLD_FINAL_RESULTS.md) for the later candidate; this historical U1–U5 evidence is preserved.
