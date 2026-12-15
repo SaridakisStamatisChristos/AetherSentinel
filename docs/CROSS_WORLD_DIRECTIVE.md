@@ -19,7 +19,7 @@ Frozen reference: v1.0 main merge 95cc61495e1adb545941c3076d37b560ea6cc332. Work
 |---|---|---|
 | U1 | Common interface, bounded shared memory, historical adapters, novel action vocabulary | Implemented, pending CI |
 | U2 | Transfer calibration, temporal model selection, planning, active curiosity, portable agent state | Implemented initial baseline, pending CI |
-| U3 | Learned compositional representations, relational/symbolic transfer, context drift and more heterogeneous held-out worlds | Open |
+| U3 | Learned compositional representations, relational/symbolic transfer, context drift and more heterogeneous held-out worlds | Initial implementation, pending CI |
 | U4 | Causal discovery/confirmation with feedback and online structural architecture adaptation | Open |
 | U5 | Unified multi-agent/ecological participation, communication and resource costs | Open |
 | U6 | Unified in-flight checkpoint/recovery and bounded compute accounting | Open |
@@ -33,4 +33,4 @@ The agent stores bounded recent events at three history depths, chooses the dept
 
 Compare one persistent agent with the identical agent disabling cross-world memory and a uniform random policy. Measure first 50, second half and all-step reward and prediction error. Delayed and chain rewards are per interaction, not per episode. Four primary seeds and four disjoint replication seeds starting at 50000. The novel task has a new action vocabulary, variable legal actions and fractional rewards. This is a finite discrete interface, not unrestricted continuous, text, visual, or multi-agent input. Exact agent-only replay is tested at world boundaries; whole-world and mid-interaction state are not yet integrated.
 
-No scientific superiority gate is asserted before measured evidence. A failed transfer or a random-policy win remains valid negative evidence. U3-U7 are not implemented by this commit.
+No scientific superiority gate is asserted before measured evidence. A failed transfer or a random-policy win remains valid negative evidence. U3 is described in CROSS_WORLD_U3.md. U4-U7 remain open.

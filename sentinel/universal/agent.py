@@ -193,6 +193,16 @@ class CognitiveAgent:
             best=max(scores)
             action=self.rng.choice([a for a,s in zip(observation.actions,scores)
                                     if abs(s-best)<1e-12])
+        return self.record_choice(observation,action,reason)
+
+    def record_choice(self,observation,action,reason):
+        """Record an externally selected legal action for a shadow model."""
+        if not self.active or self.pending is not None:
+            raise RuntimeError("invalid decision lifecycle")
+        if not isinstance(observation,Percept) or action not in observation.actions:
+            raise ValueError("invalid percept/action")
+        if self.expected is not None and observation!=self.expected:
+            raise ValueError("percept differs from last outcome")
         p,c,w=self.estimate(observation,action)
         decision=Decision(observation,action,p,c,self.depth,reason,w)
         self.pending=decision
