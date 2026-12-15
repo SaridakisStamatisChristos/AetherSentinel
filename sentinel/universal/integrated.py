@@ -55,7 +55,9 @@ class IntegratedAgent(RepresentationAgent):
                 return False
         return True
 
-    def choose(self,scene):
+    def choose(self,scene,*,causal_context=True):
+        if type(causal_context) is not bool:
+            raise ValueError("invalid causal context flag")
         if not self.active or self.pending is not None or type(scene) is not Scene:
             raise RuntimeError("invalid decision boundary")
         encoded={v:encode(scene,v) for v in self.views}
@@ -75,7 +77,7 @@ class IntegratedAgent(RepresentationAgent):
             handle=next(h for h,a in pairs if a==decision.action)
             causal_action=dict(causal_pairs)[handle]
             proposed=self.book.recommendation(causal_obs,causal_action,self.tick)
-            if self.causal_enabled and proposed!=causal_action and self._terminal_context(causal_obs):
+            if causal_context and self.causal_enabled and proposed!=causal_action and self._terminal_context(causal_obs):
                 handle=next(h for h,a in causal_pairs if a==proposed)
                 # Re-score the actual replacement before seeing any outcome.
                 model.pending=None
@@ -93,7 +95,7 @@ class IntegratedAgent(RepresentationAgent):
             reward_predictions[v]=d.prediction
         self.pending=(selected,predictions)
         self.counts[selected]+=1
-        self.meta={"randomized":randomized,"context":causal_obs,
+        self.meta={"randomized":randomized,"causal_context":causal_context,"context":causal_obs,
                    "causal_action":dict(causal_pairs)[handle],
                    "signal":self.signal,"abstract":abstract,
                    "reward_predictions":reward_predictions,
@@ -107,7 +109,7 @@ class IntegratedAgent(RepresentationAgent):
         # Validate outcome before mutating any evidence ledger.
         Outcome(reward,None)
         selected=self.pending[0]
-        if m["randomized"] and len(m["context"].actions)>1:
+        if m["causal_context"] and m["randomized"] and len(m["context"].actions)>1:
             self.book.record(m["context"],m["context"].actions,m["causal_action"],reward,self.tick)
         losses={v:(p-reward)**2 for v,p in m["reward_predictions"].items()}
         record=self.router.observe(m["signal"],losses["exact"],losses[m["abstract"]])

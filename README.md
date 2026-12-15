@@ -58,3 +58,5 @@ The research branch introduces a common environment contract, persistent transfe
 U3 adds competing exact, relational and compositional models over shared experiences. Run `python -m sentinel.universal.phase3 --seeds 4`; see [U3 protocol and limitations](docs/CROSS_WORLD_U3.md).
 
 U4 adds randomized action-effect confirmation and inherited finite-state representation routing with held-out promotion. Run `python -m sentinel.universal.phase4 --seeds 4`; see [U4 protocol and limitations](docs/CROSS_WORLD_U4.md).
+
+U5 uses the same integrated cognitive agent for individual foraging, learned signaling and demographic resource ecology. Run `python -m sentinel.universal.phase5 --seeds 4 --steps 300`; see [U5 protocol and limitations](docs/CROSS_WORLD_U5.md).

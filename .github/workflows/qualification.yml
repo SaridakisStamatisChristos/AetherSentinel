@@ -94,6 +94,10 @@ jobs:
         shell: bash
       - run: python -m sentinel.universal.phase4 --seeds 4 --seed-offset 70000 > cross-world-u4-replication.json
         shell: bash
+      - run: python -m sentinel.universal.phase5 --seeds 4 --steps 300 > cross-world-u5.json
+        shell: bash
+      - run: python -m sentinel.universal.phase5 --seeds 4 --steps 300 --seed-offset 80000 > cross-world-u5-replication.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: cross-world-${{ matrix.os }}-${{ matrix.python }}
@@ -104,6 +108,8 @@ jobs:
             cross-world-u3-replication.json
             cross-world-u4.json
             cross-world-u4-replication.json
+            cross-world-u5.json
+            cross-world-u5-replication.json
 
   publish-v1:
     needs: qualification
