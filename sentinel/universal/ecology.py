@@ -115,7 +115,7 @@ def inherit(parent,seed,enabled=True):
 
 class CognitiveEcology:
     """Finite demographic ecology; no task-specific policy in a participant."""
-    def __init__(self,seed,config=None,mode="intact"):
+    def __init__(self,seed,config=None,mode="intact",*,founder_agents=None):
         integer(seed,-(2**31),2**31-1)
         if mode not in MODES:
             raise ValueError("invalid mode")
@@ -129,7 +129,17 @@ class CognitiveEcology:
         self.births=self.deaths=0
         self.stock=[self.config.stock_capacity]*2
         self.members={}
+        supplied={} if founder_agents is None else founder_agents
+        if (type(supplied) is not dict or any(type(i) is not int or not 0<=i<self.config.founders for i in supplied)
+                or any(type(a) is not IntegratedAgent or a.active or a.pending is not None for a in supplied.values())
+                or len({id(a) for a in supplied.values()})!=len(supplied)):
+            raise ValueError("invalid founder agents")
         for i in range(self.config.founders):
+            if i in supplied:
+                agent=supplied[i]
+                agent.begin()
+                self.members[i]=Member(i,None,0,self.config.initial_energy,agent)
+                continue
             agent=IntegratedAgent(self._seed(0,i,0),probe_rate=0.2,
                                   local_capacity=256,horizon=3)
             if self.config.bootstrap:

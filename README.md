@@ -1,4 +1,4 @@
-# AetherSentinel — v1.0.0
+# AetherSentinel — v2.0.0rc1 (research candidate)
 
 Artificial Cognitive Emergence Laboratory — a CPU-only, standard-library research implementation inspired by the archived Sentinel AI prototype.
 
@@ -62,3 +62,5 @@ U4 adds randomized action-effect confirmation and inherited finite-state represe
 U5 uses the same integrated cognitive agent for individual foraging, learned signaling and demographic resource ecology. Run `python -m sentinel.universal.phase5 --seeds 4 --steps 300`; see [U5 protocol and limitations](docs/CROSS_WORLD_U5.md).
 
 U6 adds active-state checkpoints for integrated agents, registered structured sessions and ecological populations, plus planner expansion accounting. Run `python -m sentinel.universal.phase6 --seeds 4`; see [U6 protocol and limitations](docs/CROSS_WORLD_U6.md).
+
+U7 adds mixed-interface lifetimes, new task families and a cross-world evidence auditor. Run `python -m sentinel.universal.phase7 --seeds 4`. See [measured U1–U5 results](docs/CROSS_WORLD_RESULTS.md) and [U7 scope](docs/CROSS_WORLD_U7.md). The published v1.0.0 reference is unchanged; v2 qualification and publication are pending.

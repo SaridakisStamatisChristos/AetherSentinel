@@ -103,6 +103,14 @@ jobs:
       - run: python -m sentinel.universal.phase6 --seeds 4 --seed-offset 90000 > cross-world-u6-replication.json
         shell: bash
       - run: python -c "import json; from pathlib import Path; assert all(json.loads(Path(p).read_text())['all_exact'] for p in ('cross-world-u6.json','cross-world-u6-replication.json'))"
+      - run: python -m sentinel.universal.phase7 --seeds 4 > cross-world-u7.json
+        shell: bash
+      - run: python -m sentinel.universal.phase7 --seeds 4 --seed-offset 100000 > cross-world-u7-replication.json
+        shell: bash
+      - run: python -c "import hashlib,json; from pathlib import Path; print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path('.').glob('cross-world*.json')) if p.name not in ('cross-world-sha256.json','cross-world-audit.json')},sort_keys=True))" > cross-world-sha256.json
+        shell: bash
+      - run: python -m sentinel.universal.evidence . > cross-world-audit.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: cross-world-${{ matrix.os }}-${{ matrix.python }}
@@ -117,6 +125,10 @@ jobs:
             cross-world-u5-replication.json
             cross-world-u6.json
             cross-world-u6-replication.json
+            cross-world-u7.json
+            cross-world-u7-replication.json
+            cross-world-sha256.json
+            cross-world-audit.json
 
   publish-v1:
     needs: qualification
