@@ -6,7 +6,7 @@ The project studies measurable adaptive behavior, not subjective consciousness. 
 
 ## Run
 
-Python 3.10+; no external runtime dependencies.
+Supported Python versions: 3.13 and 3.14 (3.13 minimum). CI qualifies both on Linux and Windows; no external runtime dependencies. Older versions are no longer in the supported matrix.
 
 ```sh
 python -m unittest discover -s tests -v

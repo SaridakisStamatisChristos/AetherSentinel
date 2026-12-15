@@ -75,7 +75,7 @@
     "persistent social populations"
   ],
   "phase7": {
-    "status": "pending",
+    "status": "qualified_baseline",
     "tests": "tests/test_phase7.py",
     "scope": "shared two-stage cognitive lifecycle",
     "remaining": [
@@ -84,6 +84,11 @@
       "integrated Bayesian curiosity",
       "broader environmental generalization",
       "independent external replication"
+    ],
+    "commit": "e610d54f3bb92fb7bd583bd6c4ecf836e0430579",
+    "runs": [
+      49492624742,
+      49492631375
     ]
   },
   "phase6": {
@@ -103,6 +108,27 @@
       "unrestricted environmental generalization",
       "open-ended ecology",
       "independent external replication"
+    ]
+  },
+  "runtime_matrix": {
+    "minimum": "3.13",
+    "supported": [
+      "3.13",
+      "3.14"
+    ],
+    "os": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "status": "pending_requalification",
+    "historical_versions": [
+      "3.10",
+      "3.12"
+    ],
+    "historical_phase8_commit": "8fef911163333131c17e655020334e0ed8eccbdf",
+    "historical_phase8_runs": [
+      49493205241,
+      49493210857
     ]
   }
 }
