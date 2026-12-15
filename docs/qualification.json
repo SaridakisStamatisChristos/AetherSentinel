@@ -85,5 +85,24 @@
       "broader environmental generalization",
       "independent external replication"
     ]
+  },
+  "phase6": {
+    "status": "qualified_baseline",
+    "commit": "4551b7541efe5470d8627066940f5878b01a426c",
+    "runs": [
+      49491985499,
+      49491992656
+    ]
+  },
+  "phase8": {
+    "status": "pending",
+    "tests": "tests/test_phase8.py",
+    "scope": "persistent epoch-boundary populations; continual inherited search and active exploration",
+    "remaining": [
+      "mid-episode population recovery",
+      "unrestricted environmental generalization",
+      "open-ended ecology",
+      "independent external replication"
+    ]
   }
 }
